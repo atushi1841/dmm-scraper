@@ -1,0 +1,11 @@
+{
+  "name": "dmm-scraper",
+  "version": "0.1.0",
+  "description": "Scrape DMM.com — Japan's largest e-commerce and digital content marketplace. Extract product data from DVD, CD, electronics, books, and game categories. Features: category ranking scraping, product ID lookup, and rich product data including prices, reviews, release dates, and maker info.",
+  "author": "Atushi",
+  "license": "MIT",
+  "dockerfile": "./Dockerfile",
+  "input": "./INPUT_SCHEMA.json",
+  "readme": "./README.md",
+  "output": "dataset"
+}

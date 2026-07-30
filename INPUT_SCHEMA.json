@@ -1,0 +1,44 @@
+{
+  "title": "DMM.com Scraper — Japan E-Commerce Product Data",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchMode": {
+      "title": "Search Mode",
+      "type": "string",
+      "description": "How to find products",
+      "editor": "select",
+      "default": "category",
+      "enum": ["category", "product_ids"],
+      "enumTitles": [
+        "Category Ranking — scrape top products from a category",
+        "Product IDs — scrape specific CID codes"
+      ]
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Product category to scrape (only used when searchMode='category')",
+      "editor": "select",
+      "default": "dvd",
+      "enum": ["dvd", "cd", "dvd_ranking"],
+      "enumTitles": ["DVD", "CD", "DVD Monthly Ranking"]
+    },
+    "productIds": {
+      "title": "Product IDs (comma-separated)",
+      "type": "string",
+      "description": "Specific CID codes to scrape. Example: n_1388empb5040,cd_266empc5179",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum products to return (1-200)",
+      "default": 50,
+      "maximum": 200,
+      "minimum": 1,
+      "editor": "number"
+    }
+  },
+  "required": ["searchMode"]
+}
