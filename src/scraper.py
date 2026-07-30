@@ -85,8 +85,8 @@ class DMMItem:
 # ── HTTP ──
 
 def create_session() -> httpx.Client:
-    client = httpx.Client(headers=HEADERS, follow_redirects=True, timeout=30, trust_env=False)
-    return client
+    """Create HTTPX client for DMM.com. Uses Apify proxy when available (env vars)."""
+    return httpx.Client(headers=HEADERS, follow_redirects=True, timeout=30)
 
 
 def _retry_get(session: httpx.Client, url: str) -> httpx.Response | None:
