@@ -239,8 +239,11 @@ def scrape_listing(session: httpx.Client, category: str = "dvd") -> list[str]:
     url = f"{BASE_URL}{cat_info['list_url']}"
     resp = _retry_get(session, url)
     if not resp:
+        print(f"  [DBG] listing returned None for {url}")
         return []
-    return _extract_cids_from_html(resp.text)
+    html = resp.text
+    print(f"  [DBG] listing {resp.status_code} len={len(html)} first200={html[:200]}")
+    return _extract_cids_from_html(html)
 
 
 # ── Batch ──
