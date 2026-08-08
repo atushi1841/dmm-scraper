@@ -46,13 +46,20 @@ def main() -> None:
             product_ids_str = inp.get("productIds", "")
             max_results = max(1, int(inp.get("maxResults", 50)))
 
-            Actor.log.info(f"Mode={mode} category={category} max={max_results}")
+            proxy_input = inp.get("proxyConfiguration")
+            proxy_url = None
+            if proxy_input:
+                proxy_config = await Actor.create_proxy_configuration(actor_proxy_input=proxy_input)
+                if proxy_config:
+                    proxy_url = await proxy_config.new_url()
+
+            Actor.log.info(f"Mode={mode} category={category} max={max_results} proxy={proxy_url}")
 
             if mode == "product_ids":
                 ids = [i.strip() for i in product_ids_str.split(",") if i.strip()]
-                items = scrape_product_ids(ids)
+                items = scrape_product_ids(ids, proxy=proxy_url)
             else:
-                items = scrape_category(category, max_results)
+                items = scrape_category(category, max_results, proxy=proxy_url)
 
             Actor.log.info(f"Scraped {len(items)} items")
             for item in items:

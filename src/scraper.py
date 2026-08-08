@@ -84,9 +84,9 @@ class DMMItem:
 
 # ── HTTP ──
 
-def create_session() -> httpx.Client:
-    """Create HTTPX client for DMM.com. Uses Apify proxy when available (env vars)."""
-    return httpx.Client(headers=HEADERS, follow_redirects=True, timeout=30)
+def create_session(proxy: str | None = None) -> httpx.Client:
+    """Create HTTPX client for DMM.com. Uses provided proxy if given."""
+    return httpx.Client(headers=HEADERS, follow_redirects=True, timeout=30, proxy=proxy)
 
 
 def _retry_get(session: httpx.Client, url: str) -> httpx.Response | None:
@@ -248,14 +248,14 @@ def scrape_listing(session: httpx.Client, category: str = "dvd") -> list[str]:
 
 # ── Batch ──
 
-def scrape_one(cid_and_cat: tuple[str, str]) -> DMMItem | None:
+def scrape_one(cid_and_cat: tuple[str, str], proxy: str | None = None) -> DMMItem | None:
     """Thread-safe wrapper for concurrent scraping."""
     cid, category = cid_and_cat
-    session = create_session()
+    session = create_session(proxy)
     return scrape_detail(session, cid, category)
 
 
-def scrape_many(cids: list[str], category: str, max_results: int) -> list[DMMItem]:
+def scrape_many(cids: list[str], category: str, max_results: int, proxy: str | None = None) -> list[DMMItem]:
     """Batch scrape products in parallel."""
     if not cids:
         return []
@@ -264,7 +264,7 @@ def scrape_many(cids: list[str], category: str, max_results: int) -> list[DMMIte
     params = [(cid, category) for cid in ids]
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        fut_map = {pool.submit(scrape_one, p): p for p in params}
+        fut_map = {pool.submit(scrape_one, p, proxy): p for p in params}
         for future in concurrent.futures.as_completed(fut_map):
             item = future.result()
             if item:
@@ -280,13 +280,14 @@ def scrape_many(cids: list[str], category: str, max_results: int) -> list[DMMIte
 def scrape_category(
     category: str = "dvd",
     max_results: int = 50,
+    proxy: str | None = None,
 ) -> list[DMMItem]:
     """Scrape a DMM category ranking and return product details."""
-    session = create_session()
+    session = create_session(proxy)
     cids = scrape_listing(session, category)
-    return scrape_many(cids, category, max_results)
+    return scrape_many(cids, category, max_results, proxy=proxy)
 
 
-def scrape_product_ids(cids: list[str], category: str = "dvd") -> list[DMMItem]:
+def scrape_product_ids(cids: list[str], category: str = "dvd", proxy: str | None = None) -> list[DMMItem]:
     """Scrape specific product CIDs."""
-    return scrape_many([c.strip() for c in cids if c.strip()], category, len(cids))
+    return scrape_many([c.strip() for c in cids if c.strip()], category, len(cids), proxy=proxy)
