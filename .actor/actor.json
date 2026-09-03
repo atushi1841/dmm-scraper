@@ -1,0 +1,133 @@
+{
+  "actorSpecification": 1,
+  "name": "dmm-scraper",
+  "title": "DMM.com Scraper — Japan E-Commerce Product Data",
+  "description": "Scrape product listings and price statistics from DMM.com (Japan's largest e-commerce and digital content marketplace). Extract DVD, CD, electronics, books and game product data with prices, reviews, release dates and maker info.",
+  "version": "0.1",
+  "input": "./INPUT_SCHEMA.json",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md",
+  "outputSchema": {
+    "actorOutputSchemaVersion": 1,
+    "title": "DMM.com Product Results",
+    "description": "Normalized DMM.com product data (product details)",
+    "type": "object",
+    "properties": {
+      "cid": {
+        "title": "CID",
+        "type": "string",
+        "description": "DMM content ID",
+        "template": "{{cid}}"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "description": "Product title",
+        "template": "{{title}}"
+      },
+      "category": {
+        "title": "Category",
+        "type": "string",
+        "description": "Product category",
+        "template": "{{category}}"
+      },
+      "category2": {
+        "title": "Subcategory",
+        "type": "string",
+        "description": "Product subcategory (e.g. gdvd, gcd)",
+        "template": "{{category2}}"
+      },
+      "price_jpy": {
+        "title": "Price (JPY)",
+        "type": "integer",
+        "description": "Product price in JPY",
+        "template": "{{price_jpy}}"
+      },
+      "shipping": {
+        "title": "Shipping",
+        "type": "string",
+        "description": "Shipping tier",
+        "template": "{{shipping}}"
+      },
+      "maker": {
+        "title": "Maker",
+        "type": "string",
+        "description": "Maker (メーカー)",
+        "template": "{{maker}}"
+      },
+      "series": {
+        "title": "Series",
+        "type": "string",
+        "description": "Series (シリーズ)",
+        "template": "{{series}}"
+      },
+      "genre": {
+        "title": "Genre",
+        "type": "string",
+        "description": "Genre (ジャンル)",
+        "template": "{{genre}}"
+      },
+      "release_date": {
+        "title": "Release Date",
+        "type": "string",
+        "description": "Release date (発売日)",
+        "template": "{{release_date}}"
+      },
+      "cast": {
+        "title": "Cast",
+        "type": "string",
+        "description": "Cast (出演者)",
+        "template": "{{cast}}"
+      },
+      "director": {
+        "title": "Director",
+        "type": "string",
+        "description": "Director (監督)",
+        "template": "{{director}}"
+      },
+      "runtime": {
+        "title": "Runtime",
+        "type": "string",
+        "description": "Runtime (収録時間)",
+        "template": "{{runtime}}"
+      },
+      "description": {
+        "title": "Description",
+        "type": "string",
+        "description": "Product description",
+        "template": "{{description}}"
+      },
+      "image_url": {
+        "title": "Image URL",
+        "type": "string",
+        "description": "Product image URL",
+        "template": "{{image_url}}"
+      },
+      "review_star_avg": {
+        "title": "Review Star Average",
+        "type": "number",
+        "description": "Average review star rating",
+        "template": "{{review_star_avg}}"
+      },
+      "review_count": {
+        "title": "Review Count",
+        "type": "integer",
+        "description": "Number of reviews",
+        "template": "{{review_count}}"
+      },
+      "url": {
+        "title": "URL",
+        "type": "string",
+        "description": "Product detail URL",
+        "template": "{{url}}"
+      },
+      "scraped_at": {
+        "title": "Scraped At",
+        "type": "string",
+        "description": "Collection timestamp",
+        "template": "{{scraped_at}}"
+      }
+    },
+    "required": []
+  }
+}
