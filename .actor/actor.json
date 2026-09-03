@@ -39,7 +39,7 @@
       },
       "price_jpy": {
         "title": "Price (JPY)",
-        "type": "integer",
+        "type": "string",
         "description": "Product price in JPY",
         "template": "{{price_jpy}}"
       },
@@ -105,13 +105,13 @@
       },
       "review_star_avg": {
         "title": "Review Star Average",
-        "type": "number",
+        "type": "string",
         "description": "Average review star rating",
         "template": "{{review_star_avg}}"
       },
       "review_count": {
         "title": "Review Count",
-        "type": "integer",
+        "type": "string",
         "description": "Number of reviews",
         "template": "{{review_count}}"
       },
