@@ -61,3 +61,13 @@ Yes. After adding the actor to your Apify account, use the Schedule tab to set t
 ## Changelog
 
 - **0.1.0 (2026-07-30):** Initial release. Supports category ranking and product ID scraping.
+
+---
+
+## Gumroad Products
+
+- [FREE Sample – Japan Hobby & Collectibles Market Price Dataset](https://atushi5.gumroad.com/l/kutuxe?utm_source=github_readme&utm_medium=readme&utm_campaign=japan_hobby)
+- [Japanese Anime Figure & Collectibles Market Price Dataset (Weekly CSV)](https://atushi5.gumroad.com/l/agyhq?utm_source=github_readme&utm_medium=readme&utm_campaign=japan_hobby)
+- [週次レポート｜日本ホビー・中古市場マーケット動向](https://atushi5.gumroad.com/l/qdyyyi?utm_source=github_readme&utm_medium=readme&utm_campaign=japan_hobby)
+
+> Source data: [Apify Store – fruitful_quintessence](https://apify.com/fruitful_quintessence)
