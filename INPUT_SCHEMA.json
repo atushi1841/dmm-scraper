@@ -9,7 +9,10 @@
       "description": "How to find products",
       "editor": "select",
       "default": "category",
-      "enum": ["category", "product_ids"],
+      "enum": [
+        "category",
+        "product_ids"
+      ],
       "enumTitles": [
         "Category Ranking — scrape top products from a category",
         "Product IDs — scrape specific CID codes"
@@ -21,8 +24,16 @@
       "description": "Product category to scrape (only used when searchMode='category')",
       "editor": "select",
       "default": "dvd",
-      "enum": ["dvd", "cd", "dvd_ranking"],
-      "enumTitles": ["DVD", "CD", "DVD Monthly Ranking"]
+      "enum": [
+        "dvd",
+        "cd",
+        "dvd_ranking"
+      ],
+      "enumTitles": [
+        "DVD",
+        "CD",
+        "DVD Monthly Ranking"
+      ]
     },
     "productIds": {
       "title": "Product IDs (comma-separated)",
@@ -44,9 +55,15 @@
       "type": "object",
       "description": "Use Japan residential proxies to avoid DMM IP blocking",
       "editor": "proxy",
-      "prefill": {"useApifyProxy": true, "apifyProxyCountry": "JP"},
-      "default": {"useApifyProxy": true, "apifyProxyCountry": "JP"}
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyCountry": "JP"
+      },
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyCountry": "JP"
+      }
     }
   },
-  "required": ["searchMode"]
+  "required": []
 }
